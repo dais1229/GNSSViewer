@@ -29,15 +29,6 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 
-androidComponents {
-    onVariants { variant ->
-        variant.outputs.forEach { output ->
-            val buildType = variant.buildType ?: variant.name
-            output.outputFileName.set("${appName}-v${appVersionName}-${buildType}.apk")
-        }
-    }
-}
-
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
     implementation("androidx.compose.ui:ui")

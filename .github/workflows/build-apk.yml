@@ -24,9 +24,17 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --console=plain
+
+      - name: Rename APK
+        if: success()
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk \
+             "dist/GNSSViewer-v${APP_VERSION}-debug.apk"
 
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: GNSSViewer-v${{ env.APP_VERSION }}-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: dist/*.apk
